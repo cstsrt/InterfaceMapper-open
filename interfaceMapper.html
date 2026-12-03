@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>interfaceMapper</title>
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">interfaceMapper</p>
+        <p class="subtitle">
+          Load source and destination interfaces as OpenAPI, AsyncAPI, Avro, SQL DDL, FIX 4.4 XML, or SWIFT MX / ISO 20022,
+          select entries
+          on each side, map fields with drag-and-connect curves, annotate transformations, and export a
+          Confluence-ready table.
+        </p>
+      </header>
+
+      <section class="card controls">
+        <div class="control-grid">
+          <div class="upload-group">
+            <label id="sourceFileLabel" for="sourceFile">Source Interface File</label>
+            <input id="sourceFile" type="file" accept=".yaml,.yml,.json,.avsc,.avro,.sql,.ddl,.txt,.xml" />
+            <p id="sourceFileMeta" class="file-meta">No file selected</p>
+          </div>
+
+          <div class="upload-group">
+            <label id="destinationFileLabel" for="destinationFile">Destination Interface File</label>
+            <input id="destinationFile" type="file" accept=".yaml,.yml,.json,.avsc,.avro,.sql,.ddl,.txt,.xml" />
+            <p id="destinationFileMeta" class="file-meta">No file selected</p>
+          </div>
+
+          <div class="selector-group">
+            <label for="mappingMode">Mapping Scope</label>
+            <select id="mappingMode" disabled>
+              <option value="request">Request Fields to Request Fields</option>
+              <option value="response">Response Fields to Response Fields</option>
+            </select>
+          </div>
+
+          <div class="selector-group">
+            <label id="sourceEndpointLabel" for="sourceEndpoint">Source Selection</label>
+            <select id="sourceEndpoint" disabled>
+              <option value="">Upload source input first</option>
+            </select>
+            <p id="sourceSelectionHint" class="file-meta">Use Cmd/Ctrl + click to select multiple entries when supported.</p>
+          </div>
+
+          <div class="selector-group">
+            <label id="destinationEndpointLabel" for="destinationEndpoint">Destination Selection</label>
+            <select id="destinationEndpoint" multiple size="5" disabled>
+              <option value="">Upload destination input first</option>
+            </select>
+            <p id="destinationSelectionHint" class="file-meta">Use Cmd/Ctrl + click to select multiple entries when supported.</p>
+          </div>
+
+          <div class="workflow-actions" aria-label="Workflow actions">
+            <section class="action-group">
+              <p class="action-group-title">Session Files</p>
+              <div class="action-group-grid">
+                <button id="loadMappingBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M12 15V3" />
+                    </svg>
+                  </span>
+                  <span>Load Mapping</span>
+                </button>
+                <button id="saveMappingBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                      <path d="M17 21v-8H7v8" />
+                      <path d="M7 3v5h8" />
+                    </svg>
+                  </span>
+                  <span>Save Mapping</span>
+                </button>
+                <button id="loadBundleBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 8v13H3V8" />
+                      <path d="M1 3h22v5H1z" />
+                      <path d="m8 15 4 4 4-4" />
+                      <path d="M12 11v8" />
+                    </svg>
+                  </span>
+                  <span>Load Bundle</span>
+                </button>
+                <button id="saveBundleBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 8v13H3V8" />
+                      <path d="M1 3h22v5H1z" />
+                      <path d="M10 12h4" />
+                      <path d="M12 3v18" />
+                    </svg>
+                  </span>
+                  <span>Save Bundle</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="action-group">
+              <p class="action-group-title">Mapping Tools</p>
+              <div class="action-group-grid">
+                <button id="autoMatchBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="m16 6 4 4-4 4" />
+                      <path d="M20 10H8a4 4 0 0 0 0 8h1" />
+                      <path d="m8 18-4-4 4-4" />
+                      <path d="M4 14h12a4 4 0 0 0 0-8h-1" />
+                    </svg>
+                  </span>
+                  <span>Auto-match Names</span>
+                </button>
+                <button id="autoLayoutBtn" type="button" class="ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M7 3v18" />
+                      <path d="M17 3v18" />
+                      <path d="m7 8 10 8" />
+                      <path d="m7 16 10-8" />
+                    </svg>
+                  </span>
+                  <span>Minimize Crossings</span>
+                </button>
+                <button id="resetMappingsBtn" type="button" class="ghost danger-ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 2v6h6" />
+                      <path d="M3 8a9 9 0 1 1 3 6.7" />
+                    </svg>
+                  </span>
+                  <span>Reset Mappings</span>
+                </button>
+                <button id="clearAllBtn" type="button" class="ghost danger-ghost">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 6h18" />
+                      <path d="M8 6V4h8v2" />
+                      <path d="M19 6 18 20H6L5 6" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                    </svg>
+                  </span>
+                  <span>Clear All</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="action-group action-group-export">
+              <p class="action-group-title">Export</p>
+              <button id="exportConfluenceBtn" type="button">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                  </svg>
+                </span>
+                <span>Export to Confluence</span>
+              </button>
+              <button id="exportPortableBtn" type="button" class="ghost">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 8v13H3V8" />
+                    <path d="M1 3h22v5H1z" />
+                    <path d="M12 12v7" />
+                    <path d="m8 15 4 4 4-4" />
+                  </svg>
+                </span>
+                <span>Export Portable HTML</span>
+              </button>
+            </section>
+
+            <input id="mappingFileInput" type="file" accept=".json,.imapmap,.imapmap.json" hidden />
+            <input id="bundleFileInput" type="file" accept=".json,.imapbundle,.imapbundle.json" hidden />
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <p id="mappingStatus">Upload source and destination inputs, then select entries to begin mapping.</p>
+          <p id="requiredStatus">Required destination fields pending: 0</p>
+        </div>
+      </section>
+
+      <section class="card mapper">
+        <div class="mapper-header">
+          <h2>Mapping Canvas</h2>
+          <p>
+            Drag from a source field circle on one side to a destination field circle on the other side. Required
+            fields use amber circles. Unmapped required destination fields are highlighted in red.
+          </p>
+        </div>
+
+        <div id="mappingBoard" class="mapping-board">
+          <svg id="connectionSvg" class="connection-svg" aria-hidden="true"></svg>
+
+          <section class="column source-column">
+            <div class="column-toolbar">
+              <div class="column-header-row">
+                <h3>Source</h3>
+                <button id="addStaticFieldBtn" class="ghost static-add-btn" type="button">
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 5v14" />
+                      <path d="M5 12h14" />
+                    </svg>
+                  </span>
+                  <span>Add Static Field</span>
+                </button>
+              </div>
+              <div class="filter-row">
+                <input id="sourceFilter" class="field-filter" type="text" placeholder="Filter source fields..." />
+                <button id="sourceFilterClearBtn" class="ghost filter-clear-btn" type="button">Clear</button>
+                <button id="sourceUnmatchedBtn" class="ghost filter-toggle-btn" type="button" aria-pressed="false">
+                  Unmatched only
+                </button>
+              </div>
+            </div>
+            <div id="sourceFieldList" class="field-list"></div>
+          </section>
+
+          <section class="column destination-column">
+            <div class="column-toolbar">
+              <h3>Destination</h3>
+              <div class="filter-row">
+                <input
+                  id="destinationFilter"
+                  class="field-filter"
+                  type="text"
+                  placeholder="Filter destination fields..."
+                />
+                <button id="destinationFilterClearBtn" class="ghost filter-clear-btn" type="button">Clear</button>
+                <button id="destinationUnmatchedBtn" class="ghost filter-toggle-btn" type="button" aria-pressed="false">
+                  Unmatched only
+                </button>
+              </div>
+            </div>
+            <div id="destinationFieldList" class="field-list"></div>
+          </section>
+
+          <div id="mappingEmptyState" class="empty-state">
+            Upload both files and select source/destination entries to render mappable fields.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="connectionEditor" class="connection-editor hidden" aria-hidden="true">
+      <div class="editor-header">
+        <h3>Connection Details</h3>
+        <button id="closeEditorBtn" type="button" class="ghost small">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </span>
+          <span>Close</span>
+        </button>
+      </div>
+
+      <p id="editorConnectionLabel" class="editor-connection-label"></p>
+
+      <label for="connectionComment">Mapping Description</label>
+      <textarea
+        id="connectionComment"
+        rows="4"
+        placeholder="Describe any transformation, formatting rule, or business logic for this mapping"
+      ></textarea>
+
+      <div id="enumEditorSection" class="enum-editor-section hidden">
+        <h4>Enum Value Mapping</h4>
+        <p>Map each source enum value to a destination enum value.</p>
+        <div id="enumMappingTableContainer"></div>
+      </div>
+
+      <div class="editor-actions">
+        <button id="saveConnectionBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <span>Save</span>
+        </button>
+        <button id="deleteConnectionBtn" type="button" class="danger">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6 18 20H6L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+          </span>
+          <span>Delete Connection</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="confluenceExportModal" class="confluence-export-modal hidden" aria-hidden="true">
+      <div class="confluence-export-modal-card" role="dialog" aria-modal="true" aria-labelledby="confluenceExportTitle">
+        <div class="confluence-export-modal-header">
+          <h3 id="confluenceExportTitle">Confluence Export Scope</h3>
+          <p>Choose whether to export only mapped fields or all fields on each side.</p>
+        </div>
+
+        <fieldset class="confluence-export-fieldset">
+          <legend>Source fields</legend>
+          <label class="confluence-export-option">
+            <input id="sourceExportMapped" type="radio" name="sourceExportScope" value="mapped" checked />
+            <span>Mapped fields only</span>
+          </label>
+          <label class="confluence-export-option">
+            <input id="sourceExportAll" type="radio" name="sourceExportScope" value="all" />
+            <span>All source fields</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="confluence-export-fieldset">
+          <legend>Destination fields</legend>
+          <label class="confluence-export-option">
+            <input id="destinationExportMapped" type="radio" name="destinationExportScope" value="mapped" checked />
+            <span>Mapped fields only</span>
+          </label>
+          <label class="confluence-export-option">
+            <input id="destinationExportAll" type="radio" name="destinationExportScope" value="all" />
+            <span>All destination fields</span>
+          </label>
+          <p class="confluence-export-note">Destination mandatory unmapped fields are always included.</p>
+        </fieldset>
+
+        <div class="confluence-export-modal-actions">
+          <button id="cancelConfluenceExportBtn" type="button" class="ghost">Cancel</button>
+          <button id="confirmConfluenceExportBtn" type="button">Continue Export</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function bootstrapApp() {
+        const localParserSource = "./yaml-local-parser.js";
+        const externalParserSources = [
+          "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js",
+          "https://unpkg.com/js-yaml@4.1.0/dist/js-yaml.min.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js",
+        ];
+        let appLoaded = false;
+
+        function appendScript(src, onload, onerror) {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = typeof onload === "function" ? onload : null;
+          script.onerror = typeof onerror === "function" ? onerror : null;
+          document.head.appendChild(script);
+        }
+
+        function loadApp() {
+          if (appLoaded) {
+            return;
+          }
+
+          appLoaded = true;
+          appendScript("./interfaceMapper.js");
+        }
+
+        function loadExternalParserAndApp(index) {
+          if (index >= externalParserSources.length) {
+            loadApp();
+            return;
+          }
+
+          appendScript(
+            externalParserSources[index],
+            function onParserLoaded() {
+              loadApp();
+            },
+            function onParserError() {
+              loadExternalParserAndApp(index + 1);
+            },
+          );
+        }
+
+        function warmExternalParsers(index) {
+          if (index >= externalParserSources.length) {
+            return;
+          }
+
+          appendScript(
+            externalParserSources[index],
+            function onExternalLoaded() {
+              // Stop after the first successful external parser load.
+            },
+            function onExternalError() {
+              warmExternalParsers(index + 1);
+            },
+          );
+        }
+
+        appendScript(
+          localParserSource,
+          function onLocalLoaded() {
+            if (window.jsyaml && typeof window.jsyaml.load === "function") {
+              loadApp();
+              warmExternalParsers(0);
+              return;
+            }
+
+            loadExternalParserAndApp(0);
+          },
+          function onLocalError() {
+            loadExternalParserAndApp(0);
+          },
+        );
+      })();
+    </script>
+  </body>
+</html>

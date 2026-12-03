@@ -1,0 +1,57 @@
+{
+  "type": "record",
+  "name": "FulfillmentRequest",
+  "namespace": "example.orders",
+  "fields": [
+    {
+      "name": "warehouseCode",
+      "type": "string",
+      "doc": "Warehouse identifier."
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "doc": "Number of items to fulfill."
+    },
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique order identifier."
+    },
+    {
+      "name": "shippingMethod",
+      "type": "string",
+      "doc": "Requested shipping method."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "ISO currency code."
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Customer identifier."
+    },
+    {
+      "name": "orderDate",
+      "type": "string",
+      "doc": "Date the order was placed."
+    },
+    {
+      "name": "productCode",
+      "type": "string",
+      "doc": "Product identifier."
+    },
+    {
+      "name": "totalAmount",
+      "type": "double",
+      "doc": "Order total."
+    },
+    {
+      "name": "deliveryPriority",
+      "type": "string",
+      "doc": "Fulfillment priority, to be supplied separately."
+    }
+  ]
+}

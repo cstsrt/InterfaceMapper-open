@@ -1,0 +1,7 @@
+services:
+  interface-mapper:
+    build:
+      context: .
+    ports:
+      - "8084:80"
+    restart: unless-stopped

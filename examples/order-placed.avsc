@@ -1,0 +1,52 @@
+{
+  "type": "record",
+  "name": "OrderPlaced",
+  "namespace": "example.orders",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique order identifier."
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Customer identifier."
+    },
+    {
+      "name": "productCode",
+      "type": "string",
+      "doc": "Product identifier."
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "doc": "Number of items ordered."
+    },
+    {
+      "name": "totalAmount",
+      "type": "double",
+      "doc": "Total order value."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "ISO currency code."
+    },
+    {
+      "name": "orderDate",
+      "type": "string",
+      "doc": "Date the order was placed."
+    },
+    {
+      "name": "shippingMethod",
+      "type": "string",
+      "doc": "Requested shipping method."
+    },
+    {
+      "name": "warehouseCode",
+      "type": "string",
+      "doc": "Warehouse identifier."
+    }
+  ]
+}
